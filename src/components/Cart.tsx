@@ -7,6 +7,7 @@ type Props = {
   onUpdate: (productId: number, quantity: number) => void;
   onRemove: (productId: number) => void;
   onClose: () => void;
+   onClear: () => void;
 };
 
 export default function Cart({
@@ -14,6 +15,7 @@ export default function Cart({
   onUpdate,
   onRemove,
   onClose,
+  onClear,
 }: Props) {
   const total = items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
@@ -24,9 +26,19 @@ export default function Cart({
     <div className="cart-overlay">
       <div className="cart-panel">
         <div className="cart-header">
-          <h2>Giỏ hàng của bạn</h2>
-          <button onClick={onClose}>✕</button>
-        </div>
+            <h2>Giỏ hàng của bạn</h2>
+
+        <div className="cart-header-actions">
+            {items.length > 0 && (
+                <button className="cart-clear" onClick={onClear}>
+                <span>🗑</span>
+                Xóa hết
+                </button>
+            )
+        }
+    <button onClick={onClose}>✕</button>
+  </div>
+</div>
 
         {items.length === 0 ? (
           <p className="empty">Giỏ hàng đang trống.</p>

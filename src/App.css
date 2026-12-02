@@ -1105,3 +1105,85 @@ main section + section {
     flex: none;
   }
 }
+
+/*nút xóa hết */
+.cart-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 4px 6px;
+  border: 1px solid #a30c0c;
+  border-radius: 4px;
+
+  background: #fff5f5;
+  color: #dc2626;
+
+  font-size: 1px;
+  font-weight: 50;
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.cart-clear:hover {
+  background: #fee2e2;
+  border-color: #f56b6b;
+  color: #b91c1c;
+}
+
+.cart-header-actions > button:last-child {
+  width: 12px;
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.cart-header-actions > button:last-child:hover {
+  background: #e2e8f0;
+  color: #102b55;
+}
+
+/*check box chỉ còn hàng*/
+
+.stock-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  color: #102b55;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.stock-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #f28c28;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .stock-checkbox {
+    white-space: normal;
+    padding: 4px 0;
+  }
+}

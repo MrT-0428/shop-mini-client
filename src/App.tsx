@@ -35,15 +35,17 @@ function App() {
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<"asc" | "desc" | "">("");
 
+  const [onlyInStock, setOnlyInStock] = useState(false);
+
   // 2. Lấy danh sách danh mục
   const categories = getCategories(products);
 
   // 3. Tìm kiếm, lọc và sắp xếp sản phẩm
   const filteredProducts = filterProducts(products, {
-    keyword,
-    category,
-    sort: sort || undefined,
-  });
+  keyword,
+  category,
+  sort: sort || undefined,
+}).filter((product) => !onlyInStock || product.stock > 0);
 
   // 4. Các danh sách sản phẩm phụ
   const cheapProducts = filterProducts(filteredProducts, {
@@ -79,6 +81,7 @@ function App() {
   // 6. Đếm số lượng sản phẩm trong giỏ
   const cartCount = countItems(cart);
 
+
   return (
     <>
       <Header
@@ -98,6 +101,8 @@ function App() {
         onKeywordChange={setKeyword}
         onCategoryChange={setCategory}
         onSortChange={setSort}
+        onlyInStock={onlyInStock}
+        onOnlyInStockChange={setOnlyInStock}
       />
 
       <main>
@@ -134,6 +139,7 @@ function App() {
           onUpdate={handleUpdate}
           onRemove={handleRemove}
           onClose={() => setIsCartOpen(false)}
+          onClear={() => setCart([])}
         />
       )}
     </>
