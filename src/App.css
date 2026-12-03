@@ -1187,3 +1187,272 @@ main section + section {
     padding: 4px 0;
   }
 }
+
+/* ========================================
+   LAB 4 - ROUTER, CHI TIET & TRANG GIO HANG
+======================================== */
+
+.nav a.active {
+  color: #5cc8f0;
+  font-weight: 700;
+}
+
+.status {
+  padding: 60px 16px;
+  text-align: center;
+  font-size: 16px;
+  color: #4b5563;
+}
+
+.status h2 {
+  margin-bottom: 12px;
+  color: #102b55;
+}
+
+.status a {
+  display: inline-block;
+  margin-top: 16px;
+  color: #1f5fd1;
+  font-weight: 600;
+}
+
+.status.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 36px;
+  background: #fff;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(15, 27, 45, 0.06);
+  margin-bottom: 40px;
+}
+
+.detail img {
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-info h1 {
+  font-size: 28px;
+  color: #102b55;
+}
+
+.detail-price {
+  font-size: 24px;
+}
+
+.category-link {
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #edf8ff;
+  color: #1f5fd1;
+  font-weight: 600;
+}
+
+.category-link:hover {
+  background: #dff4ff;
+}
+
+.detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.detail-actions input {
+  width: 72px;
+  height: 42px;
+  padding: 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+/* Header trang giỏ hàng & nút Xóa hết */
+.cart-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-title-group .section-title {
+  margin-bottom: 0;
+}
+
+.cart-count-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #edf8ff;
+  color: #1f5fd1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-clear-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  background: #fff5f5;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-clear-all:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(220, 38, 38, 0.22);
+}
+
+.btn-clear-all:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.btn-clear-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+@media (max-width: 600px) {
+  .cart-page-header {
+    flex-wrap: wrap;
+  }
+
+  .btn-clear-all {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.cart-table th {
+  background: #f8fafc;
+  color: #102b55;
+  font-weight: 700;
+}
+
+.cart-table td a {
+  color: #102b55;
+  font-weight: 600;
+}
+
+.cart-table td a:hover {
+  color: #1f5fd1;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #f9fafb;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.qty button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cart-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 24px;
+  margin-top: 24px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .detail {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
+/* Đẩy Footer luôn chạm đáy màn hình trên mọi trang (kể cả giỏ hàng ít món / trống) */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-shell > main {
+  flex: 1;
+}
+
+.app-shell > .footer {
+  width: 100%;
+  margin-top: auto !important;
+}

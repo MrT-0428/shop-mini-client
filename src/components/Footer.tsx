@@ -1,20 +1,22 @@
-export default function Footer() { 
-    const year = new Date().getFullYear(); 
-    return ( 
+import { Link } from "react-router";
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+  return (
     <footer className="footer">
       <div className="container footer-inner">
         <div className="footer-brand">
-          <a href="/" className="footer-logo">
+          <Link to="/" className="footer-logo">
             LKT<span>Shop</span>
-          </a>
+          </Link>
           <p>Thiên đường mua sắm với sản phẩm chất lượng và giá tốt mỗi ngày.</p>
         </div>
 
         <div className="footer-links">
           <h3>Liên kết</h3>
-          <a href="/">Trang chủ</a>
-          <a href="/products">Sản phẩm</a>
-          <a href="/about">Giới thiệu</a>
+          <Link to="/">Trang chủ</Link>
+          <Link to="/cart">Giỏ hàng</Link>
+          <Link to="/about">Giới thiệu</Link>
         </div>
 
         <div className="footer-contact">
@@ -28,5 +30,5 @@ export default function Footer() {
         <p>© {year} LKTShop. Bài tập môn Công nghệ lập trình hiện đại.</p>
       </div>
     </footer>
-    ); 
+  );
 }

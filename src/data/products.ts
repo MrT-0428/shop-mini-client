@@ -1,4 +1,4 @@
-export type Product = { 
+/* export type Product = { 
     id: number; 
     name: string; 
     price: number; 
@@ -106,3 +106,14 @@ export const products: Product[] = [
   stock: 20
 },
 ];
+*/
+
+export type Product = {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  category: string;
+  stock: number;
+  description?: string;
+};
