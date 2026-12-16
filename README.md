@@ -30,3 +30,13 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Kiểm tra bảo mật thư viện (`npm audit`) – Lab 8
+
+- **Back-end (`shop-mini-server`):**
+  - Kết quả `npm audit`: found 0 vulnerabilities
+  - Cách xử lý: không có lỗi
+
+- **Front-end (`shop-mini-client`):**
+  - Kết quả `npm audit`: found 0 vulnerabilities
+  - Cách xử lý: không có lỗi

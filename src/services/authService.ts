@@ -19,3 +19,14 @@ export async function getMe(): Promise<User> {
   const res = await api.get<User>("/auth/me");
   return res.data;
 }
+
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string
+): Promise<{ message: string }> {
+  const res = await api.put<{ message: string }>("/auth/password", {
+    currentPassword,
+    newPassword,
+  });
+  return res.data;
+}

@@ -18,8 +18,18 @@ export default function Header() {
             Trang chủ
           </NavLink>
           <NavLink to="/about">Giới thiệu</NavLink>
-          {user && <NavLink to="/my-orders">Đơn của tôi</NavLink>}
-          {user?.role === "admin" && <NavLink to="/admin/products">Quản trị</NavLink>}
+          {user && (
+          <>
+          <NavLink to="/my-orders">Đơn của tôi</NavLink>
+          <NavLink to="/profile">Tài khoản</NavLink>
+          </>
+          )}
+          {user?.role === "admin" && (
+            <>
+              <NavLink to="/admin/products">Quản trị SP</NavLink>
+              <NavLink to="/admin/orders">Quản trị đơn</NavLink>
+            </>
+          )}
         </nav>
 
         <div className="header-actions">
