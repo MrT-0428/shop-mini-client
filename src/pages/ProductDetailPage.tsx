@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { Product } from "../data/products";
-import { getProductById, getProducts } from "../services/productService";
+import { getCategories, getProductById, getProducts } from "../services/productService";
 import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../hooks/useCart";
@@ -24,20 +24,23 @@ export default function ProductDetailPage() {
     setRelatedProducts([]);
 
     getProductById(Number(id))
-      .then((found) => {
+      .then(async (found) => {
         setProduct(found);
         setError("");
 
-        // Lấy tối đa 3 sản phẩm cùng danh mục để giữ mục "Sản phẩm tương tự"
-        if (found.categoryId) {
-          getProducts({ categoryId: found.categoryId, limit: 4 })
-            .then((pageRes) => {
-              const related = pageRes.items
-                .filter((p) => p.id !== found.id)
-                .slice(0, 3);
-              setRelatedProducts(related);
-            })
-            .catch(() => setRelatedProducts([]));
+        // Lấy categoryId trực tiếp từ sản phẩm (hoặc tìm theo tên danh mục nếu API chưa trả categoryId)
+        let catId = found.categoryId;
+        if (!catId && found.category) {
+          const cats = await getCategories().catch(() => []);
+          catId = cats.find((c) => c.name === found.category)?.id;
+        }
+
+        if (catId) {
+          const pageRes = await getProducts({ categoryId: catId, limit: 4 });
+          const related = pageRes.items
+            .filter((p) => p.id !== found.id)
+            .slice(0, 3);
+          setRelatedProducts(related);
         }
       })
       .catch((err) => {
@@ -75,7 +78,7 @@ export default function ProductDetailPage() {
 
         <div className="detail-info">
           <Link
-            to={`/category/${encodeURIComponent(product.category)}`}
+            to={`/?categoryId=${product.categoryId ?? ""}`}
             className="product-category category-link"
           >
             {product.category}
@@ -110,7 +113,7 @@ export default function ProductDetailPage() {
       </div>
 
       {relatedProducts.length > 0 && (
-        <ProductList title="Sản phẩm tương tự" items={relatedProducts} />
+        <ProductList title="Sản phẩm cùng danh mục" items={relatedProducts} />
       )}
     </main>
   );
