@@ -1456,3 +1456,156 @@ main section + section {
   width: 100%;
   margin-top: auto !important;
 }
+
+/* ========================================
+   LAB 7 - PHAN TRANG, CHECKOUT & XAC NHAN DON
+======================================== */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 28px auto 8px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  color: #102b55;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  border-color: #1f5fd1;
+  color: #1f5fd1;
+}
+
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.loading-fade {
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  padding: 28px 0 40px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.form h2 {
+  color: #102b55;
+  margin-bottom: 4px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.form input,
+.form textarea {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  background: #f8fafc;
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  background: #fff;
+  border-color: #1f5fd1;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.order-summary,
+.order-success {
+  background: #fff;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  height: fit-content;
+}
+
+.order-summary h3,
+.order-success h2 {
+  color: #102b55;
+  margin-bottom: 14px;
+}
+
+.order-summary > p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb !important;
+  font-size: 18px;
+  color: #102b55;
+}
+
+.order-success > p {
+  margin-bottom: 8px;
+  line-height: 1.6;
+}
+
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.order-table th,
+.order-table td {
+  padding: 12px 10px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.order-table th {
+  background: #f8fafc;
+  color: #102b55;
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+}

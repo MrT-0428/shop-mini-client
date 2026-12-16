@@ -1,82 +1,102 @@
 import { useEffect, useState } from "react";
 import Banner from "../components/Banner";
-import CategoryList from "../components/CategoryList";
 import SearchBar from "../components/SearchBar";
 import ProductList from "../components/ProductList";
-import type { Product } from "../data/products";
-import { getProducts } from "../services/productService";
-import { filterProducts, getCategories } from "../utils/product";
-import type { SortOrder } from "../utils/product";
+import Pagination from "../components/Pagination";
+import type { Category, ProductPage, ProductSort } from "../types/api";
+import { getCategories, getProducts } from "../services/productService";
+import { getErrorMessage } from "../services/api";
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
+  const [data, setData] = useState<ProductPage | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
   const [keyword, setKeyword] = useState("");
-  const [category, setCategory] = useState("");
-  const [sort, setSort] = useState<SortOrder | "">("");
+  const [categoryId, setCategoryId] = useState("");
+  const [sort, setSort] = useState<ProductSort>("newest");
+  const [page, setPage] = useState(1);
   const [onlyInStock, setOnlyInStock] = useState(false);
 
+  // Tải danh mục một lần khi vào trang
   useEffect(() => {
-    getProducts()
-      .then((data) => setProducts(data))
-      .catch((err: Error) => setError(err.message))
-      .finally(() => setLoading(false));
+    getCategories()
+      .then(setCategories)
+      .catch(() => setCategories([]));
   }, []);
 
-  if (loading) {
-    return <p className="container status">Đang tải sản phẩm...</p>;
-  }
+  // Gọi API sản phẩm mỗi khi đổi bộ lọc hoặc trang (debounce 400ms)
+  useEffect(() => {
+    setLoading(true);
+    const timer = setTimeout(() => {
+      getProducts({
+        keyword: keyword || undefined,
+        categoryId: categoryId ? Number(categoryId) : undefined,
+        sort,
+        page,
+        limit: 8,
+      })
+        .then((res) => {
+          setData(res);
+          setError("");
+        })
+        .catch((err) => setError(getErrorMessage(err)))
+        .finally(() => setLoading(false));
+    }, 400);
 
-  if (error) {
-    return <p className="container status error">{error}</p>;
-  }
+    return () => clearTimeout(timer);
+  }, [keyword, categoryId, sort, page]);
 
-  const categories = getCategories(products);
+  // Quay về trang 1 khi thay đổi điều kiện lọc/sắp xếp
+  const changeFilter = (fn: () => void) => {
+    fn();
+    setPage(1);
+  };
 
-  const filteredProducts = filterProducts(products, {
-    keyword,
-    category: category || undefined,
-    sort: sort || undefined,
-  }).filter((product) => !onlyInStock || product.stock > 0);
+  const visibleItems = data
+    ? onlyInStock
+      ? data.items.filter((p) => p.stock > 0)
+      : data.items
+    : [];
 
-  const cheapProducts = filterProducts(filteredProducts, {
-    maxPrice: 300000,
-    sort: sort || undefined,
-  });
-
-  const electronics = filteredProducts.filter(
-    (p) => p.category === "Điện tử"
-  );
-
-  const lowStockProducts = filteredProducts.filter(
-    (p) => p.stock >= 1 && p.stock <= 5
-  );
+  // Khôi phục 2 nhóm sản phẩm từ giao diện cũ
+  const cheapProducts = visibleItems.filter((p) => p.price < 300000);
+  const lowStockProducts = visibleItems.filter((p) => p.stock >= 1 && p.stock <= 5);
 
   return (
     <>
       <Banner />
 
-      <CategoryList categories={categories} />
-
       <SearchBar
         keyword={keyword}
-        category={category}
+        categoryId={categoryId}
         sort={sort}
         categories={categories}
-        onKeywordChange={setKeyword}
-        onCategoryChange={setCategory}
-        onSortChange={setSort}
+        onKeywordChange={(v) => changeFilter(() => setKeyword(v))}
+        onCategoryChange={(v) => changeFilter(() => setCategoryId(v))}
+        onSortChange={(v) => changeFilter(() => setSort(v))}
         onlyInStock={onlyInStock}
         onOnlyInStockChange={setOnlyInStock}
       />
 
       <main>
-        <ProductList title="Sản phẩm nổi bật" items={filteredProducts} />
-        <ProductList title="Giá dưới 300.000 đ" items={cheapProducts} />
-        <ProductList title="Đồ điện tử" items={electronics} />
-        <ProductList title="Sản phẩm sắp hết hàng" items={lowStockProducts} />
+        {error && <p className="container status error">{error}</p>}
+        {loading && !data && <p className="container status">Đang tải sản phẩm...</p>}
+        {data && (
+          <div className={loading ? "loading-fade" : ""}>
+            <ProductList title="Sản phẩm" items={visibleItems} />
+            <Pagination page={data.page} totalPages={data.totalPages} onChange={setPage} />
+
+            {cheapProducts.length > 0 && (
+              <ProductList title="Giá dưới 300.000 đ" items={cheapProducts} />
+            )}
+
+            {lowStockProducts.length > 0 && (
+              <ProductList title="Sản phẩm sắp hết hàng" items={lowStockProducts} />
+            )}
+          </div>
+        )}
       </main>
     </>
   );

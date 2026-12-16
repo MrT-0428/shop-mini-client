@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import type { Product } from "../data/products";
-import { getProducts } from "../services/productService";
+import { getProductById, getProducts } from "../services/productService";
+import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../hooks/useCart";
 import ProductList from "../components/ProductList";
@@ -11,40 +12,49 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { add } = useCart();
 
-  const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [product, setProduct] = useState<Product | null>(null);
   const [relatedProducts, setRelatedProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     setLoading(true);
     setQuantity(1);
+    setRelatedProducts([]);
 
-    getProducts()
-      .then((all) => {
-        const found = all.find((p) => p.id === Number(id));
+    getProductById(Number(id))
+      .then((found) => {
         setProduct(found);
+        setError("");
 
-        if (found) {
-          const related = all
-            .filter((p) => p.category === found.category && p.id !== found.id)
-            .slice(0, 3);
-          setRelatedProducts(related);
-        } else {
-          setRelatedProducts([]);
+        // Lấy tối đa 3 sản phẩm cùng danh mục để giữ mục "Sản phẩm tương tự"
+        if (found.categoryId) {
+          getProducts({ categoryId: found.categoryId, limit: 4 })
+            .then((pageRes) => {
+              const related = pageRes.items
+                .filter((p) => p.id !== found.id)
+                .slice(0, 3);
+              setRelatedProducts(related);
+            })
+            .catch(() => setRelatedProducts([]));
         }
+      })
+      .catch((err) => {
+        setProduct(null);
+        setError(getErrorMessage(err));
       })
       .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) {
-    return <p className="container status">Đang tải...</p>;
+    return <p className="container status">Đang tải chi tiết sản phẩm...</p>;
   }
 
-  if (!product) {
+  if (error || !product) {
     return (
       <div className="container status">
-        <p>Không tìm thấy sản phẩm.</p>
+        <p className="error">{error || "Không tìm thấy sản phẩm."}</p>
         <Link to="/">← Về trang chủ</Link>
       </div>
     );
@@ -58,7 +68,10 @@ export default function ProductDetailPage() {
   return (
     <main>
       <div className="container detail">
-        <img src={product.image} alt={product.name} />
+        <img
+          src={product.image || "https://placehold.co/400x300?text=ShopMini"}
+          alt={product.name}
+        />
 
         <div className="detail-info">
           <Link
@@ -74,7 +87,7 @@ export default function ProductDetailPage() {
             {formatPrice(product.price)}
           </p>
 
-          <p>{product.description}</p>
+          {product.description && <p>{product.description}</p>}
           <p>Còn lại: {product.stock} sản phẩm</p>
 
           {product.stock > 0 ? (

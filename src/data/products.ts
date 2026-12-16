@@ -116,4 +116,5 @@ export type Product = {
   category: string;
   stock: number;
   description?: string;
+  categoryId?: number;
 };
