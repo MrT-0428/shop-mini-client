@@ -22,3 +22,14 @@ export function getErrorMessage(err: unknown): string {
   }
   return "Đã có lỗi xảy ra";
 }
+
+export const TOKEN_KEY = "shopmini-token";
+
+// Tự gắn token vào MỌI request nếu đã đăng nhập
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});

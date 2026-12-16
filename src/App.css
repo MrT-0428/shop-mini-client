@@ -1609,3 +1609,104 @@ main section + section {
     grid-template-columns: 1fr;
   }
 }
+
+/* ========================================
+   LAB 8 - HEADER ACTIONS, AUTH & ADMIN
+======================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.login-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 16px;
+  border-radius: 8px;
+  background: #1f5fd1;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.login-btn:hover {
+  background: #2b72f0;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.hello {
+  color: #cfe3ff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.logout-btn {
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(220, 38, 38, 0.85);
+  border-color: #ef4444;
+}
+
+.auth-page {
+  max-width: 440px;
+  margin: 36px auto;
+}
+
+.auth-page .form > p:last-child {
+  text-align: center;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.auth-page .form > p:last-child a {
+  color: #1f5fd1;
+  font-weight: 600;
+}
+
+.auth-page .form > p:last-child a:hover {
+  text-decoration: underline;
+}
+
+.success {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.form select {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  background: #f8fafc;
+}
+
+.form select:focus {
+  outline: none;
+  background: #fff;
+  border-color: #1f5fd1;
+}
+
+@media (max-width: 768px) {
+  .hello {
+    display: none;
+  }
+
+  .header-actions {
+    gap: 10px;
+  }
+}
